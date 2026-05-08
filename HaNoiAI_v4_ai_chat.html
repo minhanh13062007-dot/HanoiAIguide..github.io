@@ -1,0 +1,470 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0D1B2A;--navy2:#1B3A8C;--navy3:#0A1A3D;
+  --gold:#D4AF37;--goldl:#F0D060;
+  --cream:#F0F4FD;--text:#0D1B2A;--muted:#4A5A7A;
+  --white:#fff;--border:rgba(13,27,42,0.12)
+}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--cream);color:var(--text)}
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+header{background:var(--navy);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--gold)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;background:var(--navy2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid rgba(212,175,55,0.4)}
+.logo-name{color:var(--gold);font-family:'Playfair Display',serif;font-size:18px;font-weight:700}
+.logo-sub{color:rgba(255,255,255,0.6);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+nav{display:flex;gap:24px;align-items:center}
+nav a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:13px;font-weight:500;cursor:pointer;transition:color .2s}
+nav a:hover{color:var(--gold)}
+.nav-btn{background:var(--navy2);color:#fff;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:background .2s}
+.nav-btn:hover{background:#2a52b8}
+
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 60%,#0a1228 100%);padding:60px 32px 50px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:350px;height:350px;border:1px solid rgba(212,175,55,0.12);border-radius:50%}
+.hero::after{content:'';position:absolute;top:-30px;right:-30px;width:250px;height:250px;border:1px solid rgba(212,175,55,0.08);border-radius:50%}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(212,175,55,0.2);border:1px solid rgba(212,175,55,0.5);color:#F5D060;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-family:'Playfair Display',serif;font-size:48px;line-height:1.1;color:#fff;margin-bottom:8px}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero-sub{color:rgba(255,255,255,0.65);font-size:14px;margin-bottom:16px;letter-spacing:1px}
+.hero-desc{color:rgba(255,255,255,0.82);font-size:14px;line-height:1.7;max-width:520px;margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.btn-p{background:var(--navy2);color:#fff;padding:12px 24px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s}
+.btn-p:hover{background:#2a52b8}
+.btn-s{background:transparent;color:#F5D060;border:1.5px solid #D4AF37;padding:12px 24px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-s:hover{background:rgba(212,175,55,0.12)}
+.stats{display:flex;gap:36px;border-top:1px solid rgba(212,175,55,0.25);padding-top:28px}
+.stat span{font-family:'Playfair Display',serif;font-size:30px;color:#F5D060;font-weight:700;display:block}
+.stat small{font-size:10px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px}
+
+section.main{padding:48px 32px}
+.sec-label{color:var(--navy2);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.sec-h2{font-family:'Playfair Display',serif;font-size:32px;color:var(--navy);margin-bottom:12px}
+.sec-h2 em{color:var(--navy2);font-style:italic}
+.sec-desc{color:var(--muted);font-size:14px;line-height:1.7;max-width:540px;margin-bottom:36px}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.feat-grid{grid-template-columns:1fr 1fr!important}
+
+.chat-win{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(13,27,42,0.1);overflow:hidden;border:1px solid var(--border);width:100%}
+.chat-head{background:var(--navy);padding:14px 18px;display:flex;align-items:center;gap:10px}
+.chat-avatar{width:34px;height:34px;background:var(--navy2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
+.chat-head-info strong{color:#fff;font-size:13px;display:block}
+.chat-head-info span{color:rgba(255,255,255,0.6);font-size:10px}
+.dot-online{width:7px;height:7px;background:#22c55e;border-radius:50%;display:inline-block;margin-right:3px}
+.chat-body{padding:18px;min-height:320px;display:flex;flex-direction:column;gap:14px;max-height:380px;overflow-y:auto}
+.msg-ai{align-self:flex-start;max-width:82%}
+.msg-user{align-self:flex-end;max-width:82%}
+.bubble{padding:11px 15px;border-radius:16px;font-size:13px;line-height:1.6}
+.msg-ai .bubble{background:#EEF2FF;color:#0D1B2A;border-bottom-left-radius:4px;border:1px solid #C7D2F0}
+.msg-user .bubble{background:var(--navy2);color:#fff;border-bottom-right-radius:4px}
+.msg-time{font-size:10px;color:#888;margin-top:3px}
+.msg-user .msg-time{text-align:right}
+.mini-card{background:linear-gradient(135deg,#0D1B2A,#0A1A3D);border-radius:10px;padding:12px;margin-top:8px;border:1px solid rgba(212,175,55,0.3)}
+.mini-card .mc-title{color:#F5D060;font-weight:700;font-size:12px;margin-bottom:3px}
+.mini-card .mc-info{color:rgba(255,255,255,0.8);font-size:11px;line-height:1.6}
+.tags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.tag{background:rgba(27,58,140,0.15);color:#1B3A8C;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;border:1px solid rgba(27,58,140,0.3)}
+.chips{padding:0 18px 12px;display:flex;gap:7px;flex-wrap:wrap}
+.chip{background:rgba(27,58,140,0.08);color:#1B3A8C;border:1px solid rgba(27,58,140,0.25);padding:4px 11px;border-radius:14px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s}
+.chip:hover{background:rgba(27,58,140,0.16)}
+.chat-in{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
+.chat-in input{flex:1;border:1.5px solid #C5CEDF;border-radius:22px;padding:9px 15px;font-size:12px;outline:none;font-family:inherit;color:var(--navy);background:#f7f9ff}
+.chat-in input:focus{border-color:var(--navy2)}
+.send-btn{width:36px;height:36px;background:var(--navy2);border-radius:50%;border:none;cursor:pointer;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.send-btn:hover{background:#2a52b8}
+
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.feat-card{background:#fff;border-radius:14px;padding:22px;border:1px solid var(--border);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.feat-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(13,27,42,0.1)}
+.feat-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.fi-navy{background:rgba(27,58,140,0.1)}
+.fi-gold{background:rgba(212,175,55,0.12)}
+.fi-dark{background:rgba(13,27,42,0.07)}
+.feat-card h3{font-size:15px;font-weight:600;margin-bottom:6px;color:var(--navy)}
+.feat-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.feat-tag{display:inline-block;margin-top:10px;background:rgba(27,58,140,0.08);color:#1B3A8C;padding:2px 9px;border-radius:9px;font-size:10px;font-weight:700;letter-spacing:.8px}
+
+.dark-section{background:#0D1B2A;padding:48px 32px}
+.dark-section .sec-label{color:#F5D060}
+.dark-section .sec-h2{color:#fff}
+.dark-section .sec-h2 em{color:#F5D060}
+.dark-section .sec-desc{color:rgba(255,255,255,0.72)}
+.fest-scroll{display:flex;gap:18px;overflow-x:auto;padding-bottom:8px}
+.fest-scroll::-webkit-scrollbar{height:4px}
+.fest-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,0.05)}
+.fest-scroll::-webkit-scrollbar-thumb{background:#D4AF37;border-radius:2px}
+.fest-card{min-width:210px;background:rgba(255,255,255,0.06);border:1px solid rgba(212,175,55,0.22);border-radius:14px;overflow:hidden;flex-shrink:0;cursor:pointer;transition:border-color .2s,transform .2s}
+.fest-card:hover{border-color:#D4AF37;transform:translateY(-2px)}
+.fest-img{height:120px;display:flex;align-items:center;justify-content:center;font-size:46px;position:relative}
+.fest-month{position:absolute;top:8px;left:8px;background:#1B3A8C;color:#fff;padding:2px 9px;border-radius:7px;font-size:9px;font-weight:700;letter-spacing:1px}
+.fest-info{padding:12px}
+.fest-info h4{color:#fff;font-size:13px;font-weight:700;margin-bottom:3px}
+.fest-info p{color:rgba(255,255,255,0.62);font-size:11px;line-height:1.4}
+.ai-badge{display:inline-flex;align-items:center;gap:3px;background:rgba(27,58,140,0.35);color:#A8BFFF;padding:2px 7px;border-radius:7px;font-size:9px;font-weight:700;margin-top:7px;border:1px solid rgba(27,58,140,0.5)}
+
+.pricing-section{padding:48px 32px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.price-card{background:#fff;border-radius:16px;padding:28px;border:1.5px solid var(--border);box-shadow:0 2px 12px rgba(13,27,42,0.05)}
+.price-card.featured{background:#0D1B2A;border-color:#D4AF37;position:relative}
+.price-card.featured::before{content:'BEST VALUE';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#D4AF37;color:#0D1B2A;padding:3px 14px;border-radius:18px;font-size:10px;font-weight:800;letter-spacing:1px}
+.price-card h3{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:5px;color:#0D1B2A}
+.price-card.featured h3{color:#fff}
+.price-amt{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:#1B3A8C}
+.price-card.featured .price-amt{color:#F5D060}
+.price-unit{font-size:12px;color:#777;margin-bottom:20px}
+.price-card.featured .price-unit{color:rgba(255,255,255,0.55)}
+.price-feats{list-style:none;display:flex;flex-direction:column;gap:9px}
+.price-feats li{font-size:12px;display:flex;align-items:center;gap:7px;color:#444}
+.price-card.featured .price-feats li{color:rgba(255,255,255,0.82)}
+.price-feats li::before{content:'✓';color:#1B3A8C;font-weight:700}
+.price-card.featured .price-feats li::before{color:#F5D060}
+.pbtn{margin-top:20px;width:100%;padding:12px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all .2s}
+.pbtn-o{background:transparent;border:1.5px solid #1B3A8C;color:#1B3A8C}
+.pbtn-o:hover{background:rgba(27,58,140,0.08)}
+.pbtn-f{background:#D4AF37;color:#0D1B2A}
+.pbtn-f:hover{background:#F0D060}
+
+footer{background:#060d18;padding:28px 32px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(212,175,55,0.15)}
+footer p{color:rgba(255,255,255,0.5);font-size:11px}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:rgba(255,255,255,0.5);font-size:11px;text-decoration:none;cursor:pointer;transition:color .2s}
+.footer-links a:hover{color:#D4AF37}
+
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.65);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:28px;max-width:420px;width:90%;position:relative;max-height:80vh;overflow-y:auto}
+.modal h3{font-family:'Playfair Display',serif;font-size:22px;color:#0D1B2A;margin-bottom:8px}
+.modal p{font-size:13px;color:#4A5A7A;line-height:1.7;margin-bottom:12px}
+.modal .close-btn{position:absolute;top:14px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:#888}
+.modal-tag{display:inline-block;background:rgba(27,58,140,0.1);color:#1B3A8C;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:700;margin-bottom:14px}
+.modal-info-row{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#4A5A7A;margin-bottom:8px;padding:8px 10px;background:#F0F4FD;border-radius:8px}
+.modal-info-row span{font-weight:700;color:#0D1B2A;min-width:70px}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+</style>
+
+
+
+<div id="app">
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🏮</div>
+    <div>
+      <div class="logo-name">HàNội AI</div>
+      <div class="logo-sub">Festival Intelligence Platform</div>
+    </div>
+  </div>
+  <nav>
+    <a onclick="scrollTo('#festivals')">Lễ hội</a>
+    <a onclick="scrollTo('#ai-demo')">AI Assistant</a>
+    <a onclick="scrollTo('#pricing')">Booklet</a>
+    <button class="nav-btn" onclick="openModal('booklet')">Tải Booklet</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-badge">✦ AI-Powered Cultural Guide</div>
+  <h1>Hà Nội<br><span>Dấu ấn nghìn năm</span></h1>
+  <div class="hero-sub">— Được dẫn dắt bởi Trí tuệ Nhân tạo —</div>
+  <p class="hero-desc">Khám phá 21+ lễ hội truyền thống Hà Nội với AI assistant thông minh. Đặt câu hỏi bằng tiếng Việt hay tiếng Anh — nhận ngay lịch trình, hướng dẫn cá nhân hóa và bản đồ văn hóa sống động.</p>
+  <div class="hero-btns">
+    <button class="btn-p" onclick="scrollTo('#ai-demo')">🤖 Chat với AI ngay</button>
+    <button class="btn-s" onclick="openModal('booklet')">📖 Xem Booklet</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>21+</span><small>Lễ hội được lập bản đồ</small></div>
+    <div class="stat"><span>2</span><small>Ngôn ngữ hỗ trợ</small></div>
+    <div class="stat"><span>24/7</span><small>AI sẵn sàng trả lời</small></div>
+    <div class="stat"><span>4.7★</span><small>Độ hài lòng (n=125)</small></div>
+  </div>
+</div>
+
+<section class="main" id="ai-demo">
+  <div class="sec-label">✦ Tính năng cốt lõi</div>
+  <h2 class="sec-h2">AI Assistant — <em>Hướng dẫn viên ảo</em></h2>
+  <p class="sec-desc">Trải nghiệm thông minh chưa từng có: đặt câu hỏi tự nhiên, nhận gợi ý cá nhân hóa về lễ hội, ẩm thực và văn hóa Hà Nội theo thời gian thực.</p>
+  <div class="two-col">
+    <div class="chat-win">
+      <div class="chat-head">
+        <div class="chat-avatar">🏮</div>
+        <div class="chat-head-info">
+          <strong>Hà Nội AI Guide</strong>
+          <span><span class="dot-online"></span>Đang hoạt động — Phản hồi tức thì</span>
+        </div>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <div class="msg-ai">
+          <div class="bubble">Xin chào! Tôi là AI guide của Hà Nội. Bạn muốn khám phá lễ hội nào trong hành trình sắp tới? 🏮</div>
+          <div class="msg-time">AI Guide • vừa xong</div>
+        </div>
+        <div class="msg-user">
+          <div class="bubble">Tháng 5 tôi đến Hà Nội, có lễ hội nào đặc sắc không?</div>
+          <div class="msg-time">Bạn • vừa xong</div>
+        </div>
+        <div class="msg-ai">
+          <div class="bubble">Tháng 5 rất sôi động! Đặc biệt có Hội Gióng — di sản UNESCO thường rơi vào tháng 5 DL:
+            <div class="mini-card">
+              <div class="mc-title">🥁 Hội Gióng — Đền Phù Đổng</div>
+              <div class="mc-info">📅 Mùng 9 tháng 4 âm lịch (thường tháng 5 DL)<br>📍 Xã Phù Đổng, Gia Lâm, Hà Nội<br>🎭 Tái hiện truyền thuyết Thánh Gióng đánh giặc</div>
+              <div class="tags" style="margin-top:7px">
+                <span class="tag">UNESCO</span>
+                <span class="tag">Di sản Quốc gia</span>
+                <span class="tag">Miễn phí</span>
+              </div>
+            </div>
+          </div>
+          <div class="msg-time">AI Guide • vừa xong</div>
+        </div>
+      </div>
+      <div class="chips">
+        <div class="chip" onclick="sendChat('🍜 Ăn gì gần Đền Phù Đổng?')">🍜 Ăn gì gần đó?</div>
+        <div class="chip" onclick="sendChat('🗺️ Cách di chuyển đến Gia Lâm')">🗺️ Cách di chuyển</div>
+        <div class="chip" onclick="sendChat('📸 Góc chụp ảnh đẹp ở Hội Gióng')">📸 Góc chụp đẹp</div>
+      </div>
+      <div class="chat-in">
+        <input type="text" id="chat-input" placeholder="Hỏi về lễ hội, ẩm thực, di chuyển..." onkeydown="if(event.key==='Enter')sendFromInput()">
+        <button class="send-btn" onclick="sendFromInput()">➤</button>
+      </div>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card" onclick="openModal('feature-ai')">
+        <div class="feat-icon fi-navy">🤖</div>
+        <h3>AI Đa ngôn ngữ</h3>
+        <p>Trả lời tiếng Việt & tiếng Anh tức thì, hiểu ngữ cảnh văn hóa địa phương.</p>
+        <span class="feat-tag">NLP ENGINE</span>
+      </div>
+      <div class="feat-card" onclick="openModal('feature-cal')">
+        <div class="feat-icon fi-gold">🗓️</div>
+        <h3>Lịch thông minh</h3>
+        <p>Gợi ý lễ hội theo tháng, cập nhật lịch âm-dương chính xác 100%.</p>
+        <span class="feat-tag">REAL-TIME</span>
+      </div>
+      <div class="feat-card" onclick="openModal('feature-map')">
+        <div class="feat-icon fi-dark">📍</div>
+        <h3>Bản đồ văn hóa</h3>
+        <p>Tích hợp GPS, điểm ăn uống, khách sạn quanh mỗi lễ hội.</p>
+        <span class="feat-tag">LOCATION AI</span>
+      </div>
+      <div class="feat-card" onclick="openModal('feature-per')">
+        <div class="feat-icon fi-navy">✍️</div>
+        <h3>Cá nhân hóa</h3>
+        <p>Tạo nhật ký hành trình, ghi chú, lưu kỷ niệm ngay trên booklet số.</p>
+        <span class="feat-tag">PERSONALIZE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dark-section" id="festivals">
+  <div class="sec-label">✦ 21+ Lễ hội được lập bản đồ</div>
+  <h2 class="sec-h2">Hành trình <em>Văn hóa</em> quanh năm</h2>
+  <p class="sec-desc">Mỗi lễ hội đều được AI phân tích chi tiết: ý nghĩa lịch sử, hoạt động nổi bật, ẩm thực đặc trưng và lộ trình tham quan tối ưu.</p>
+  <div class="fest-scroll">
+    <div class="fest-card" onclick="openFestival('tet')">
+      <div class="fest-img" style="background:linear-gradient(135deg,#071428,#0d1b3e)">🎆<span class="fest-month">TẾT</span></div>
+      <div class="fest-info"><h4>Tết Nguyên Đán</h4><p>Lễ hội lớn nhất, trung tâm phố đi bộ Hồ Gươm</p><div class="ai-badge">🤖 AI Guide sẵn sàng</div></div>
+    </div>
+    <div class="fest-card" onclick="openFestival('giong')">
+      <div class="fest-img" style="background:linear-gradient(135deg,#071428,#0a1a3d)">🏮<span class="fest-month">T.5 DL</span></div>
+      <div class="fest-info"><h4>Hội Gióng</h4><p>Di sản UNESCO — Đền Phù Đổng, Gia Lâm</p><div class="ai-badge">🤖 AI Guide sẵn sàng</div></div>
+    </div>
+    <div class="fest-card" onclick="openFestival('chuahuong')">
+      <div class="fest-img" style="background:linear-gradient(135deg,#071428,#0a1550)">🛕<span class="fest-month">T.1–3</span></div>
+      <div class="fest-info"><h4>Lễ hội Chùa Hương</h4><p>Hành hương tâm linh dài nhất VN (3 tháng)</p><div class="ai-badge">🤖 AI Guide sẵn sàng</div></div>
+    </div>
+    <div class="fest-card" onclick="openFestival('coloa')">
+      <div class="fest-img" style="background:linear-gradient(135deg,#050a1a,#0a1540)">🏛️<span class="fest-month">T.1</span></div>
+      <div class="fest-info"><h4>Lễ hội Cổ Loa</h4><p>Tưởng nhớ vua An Dương Vương, Đông Anh</p><div class="ai-badge">🤖 AI Guide sẵn sàng</div></div>
+    </div>
+    <div class="fest-card" onclick="openFestival('aodai')">
+      <div class="fest-img" style="background:linear-gradient(135deg,#050a1a,#0a1a45)">👘<span class="fest-month">T.10</span></div>
+      <div class="fest-info"><h4>Lễ hội Áo Dài</h4><p>Trình diễn thời trang truyền thống Hà Nội</p><div class="ai-badge">🤖 AI Guide sẵn sàng</div></div>
+    </div>
+    <div class="fest-card" onclick="openFestival('trungthu')">
+      <div class="fest-img" style="background:linear-gradient(135deg,#071428,#0a2050)">🌕<span class="fest-month">T.8</span></div>
+      <div class="fest-info"><h4>Tết Trung Thu</h4><p>Phố cổ Hàng Mã rực rỡ đèn lồng</p><div class="ai-badge">🤖 AI Guide sẵn sàng</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="pricing-section" id="pricing">
+  <div class="sec-label">✦ Mô hình kinh doanh</div>
+  <h2 class="sec-h2">Gói sản phẩm <em>Linh hoạt</em></h2>
+  <p class="sec-desc">Từ booklet in truyền thống đến nền tảng AI premium — phục vụ mọi đối tượng du khách.</p>
+  <div class="price-grid">
+    <div class="price-card">
+      <h3>Booklet In</h3>
+      <div class="price-amt">55K</div>
+      <div class="price-unit">đồng / cuốn • Bản in cứng</div>
+      <ul class="price-feats">
+        <li>21+ lễ hội chi tiết</li>
+        <li>Bản tiếng Việt + tiếng Anh</li>
+        <li>Mã QR tích hợp AI</li>
+        <li>Trang cá nhân hóa</li>
+        <li>Bản đồ minh họa màu</li>
+      </ul>
+      <button class="pbtn pbtn-o" onclick="openModal('order')">Đặt mua</button>
+    </div>
+    <div class="price-card featured">
+      <h3>AI Premium</h3>
+      <div class="price-amt">99K</div>
+      <div class="price-unit">đồng / tháng • Booklet số + AI</div>
+      <ul class="price-feats">
+        <li>Tất cả tính năng bản In</li>
+        <li>AI Chat 24/7 không giới hạn</li>
+        <li>Cập nhật lịch lễ hội real-time</li>
+        <li>Bản đồ GPS tích hợp</li>
+        <li>Gợi ý ẩm thực & khách sạn</li>
+        <li>Chứng nhận hoàn thành</li>
+      </ul>
+      <button class="pbtn pbtn-f" onclick="openModal('trial')">Dùng thử miễn phí</button>
+    </div>
+    <div class="price-card">
+      <h3>Enterprise</h3>
+      <div class="price-amt">Liên hệ</div>
+      <div class="price-unit">Cho đơn vị du lịch & khách sạn</div>
+      <ul class="price-feats">
+        <li>API tích hợp hệ thống</li>
+        <li>White-label booklet</li>
+        <li>Dashboard phân tích data</li>
+        <li>Hỗ trợ kỹ thuật 24/7</li>
+        <li>Tùy chỉnh ngôn ngữ</li>
+      </ul>
+      <button class="pbtn pbtn-o" onclick="openModal('enterprise')">Liên hệ tư vấn</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© HàNội AI — Dự án Kỹ năng bổ trợ 3 • Trường Quốc tế - ĐHQGHN</p>
+  <div class="footer-links">
+    <a onclick="openModal('fb')">Facebook</a>
+    <a onclick="openModal('booklet')">Flip Booklet</a>
+    <a onclick="openModal('contact')">Liên hệ</a>
+  </div>
+</footer>
+
+</div>
+
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <button class="close-btn" onclick="closeAllModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const festivalData={
+  tet:{name:'Tết Nguyên Đán',emoji:'🎆',month:'Tháng 1–2 DL',location:'Toàn thành phố Hà Nội',desc:'Lễ hội lớn nhất trong năm của người Việt Nam. Phố đi bộ Hồ Gươm, chợ hoa Hàng Lược, bắn pháo hoa tại hồ Hoàn Kiếm.',tags:['Di sản Quốc gia','Miễn phí','Gia đình'],activity:'Tham quan chợ hoa, thăm đền chùa, xem bắn pháo hoa, thưởng thức bánh chưng'},
+  giong:{name:'Hội Gióng',emoji:'🥁',month:'Mùng 9 tháng 4 âm lịch (thường tháng 5 DL)',location:'Đền Phù Đổng, Gia Lâm, Hà Nội',desc:'Di sản văn hóa phi vật thể UNESCO (2010). Tái hiện truyền thuyết Thánh Gióng đánh giặc Ân — một trong "tứ bất tử" của người Việt.',tags:['UNESCO 2010','Di sản Quốc gia','Miễn phí vào cửa'],activity:'Xem diễu hành nghi lễ, ngắm trang phục truyền thống, tham dự lễ tế'},
+  chuahuong:{name:'Lễ hội Chùa Hương',emoji:'🛕',month:'Tháng 1–3 âm lịch (kéo dài 3 tháng)',location:'Hương Sơn, Mỹ Đức, Hà Nội',desc:'Lễ hội hành hương tâm linh dài nhất Việt Nam. Du khách đi thuyền qua suối Yến, leo núi vào động Hương Tích.',tags:['Tâm linh','3 tháng','Thiên nhiên'],activity:'Đi thuyền suối Yến, tham quan động Hương Tích, leo núi, cầu nguyện'},
+  coloa:{name:'Lễ hội Cổ Loa',emoji:'🏛️',month:'Mùng 6 tháng 1 âm lịch',location:'Xã Cổ Loa, Đông Anh, Hà Nội',desc:'Tưởng nhớ An Dương Vương — người xây thành Cổ Loa, kinh đô đầu tiên của nhà nước Âu Lạc (năm 257 TCN).',tags:['Lịch sử','Di tích QG','Văn hóa'],activity:'Tham quan thành Cổ Loa, xem múa rồng, dâng lễ đền thờ vua'},
+  aodai:{name:'Lễ hội Áo Dài',emoji:'👘',month:'Tháng 10 DL (tuần lễ áo dài)',location:'Hồ Hoàn Kiếm & phố cổ Hà Nội',desc:'Sự kiện thời trang văn hóa hàng năm, tôn vinh trang phục truyền thống Việt Nam. Hàng nghìn người mặc áo dài diễu hành quanh hồ Hoàn Kiếm.',tags:['Văn hóa','Thời trang','Check-in'],activity:'Mặc áo dài tham gia, chụp ảnh kỷ niệm, xem trình diễn thời trang truyền thống'},
+  trungthu:{name:'Tết Trung Thu',emoji:'🌕',month:'Rằm tháng 8 âm lịch',location:'Phố Hàng Mã, Hoàn Kiếm, Hà Nội',desc:'Lễ hội thiếu nhi rực rỡ với đèn lồng và bánh trung thu. Phố Hàng Mã biến thành thiên đường màu sắc.',tags:['Thiếu nhi','Gia đình','Đêm hội'],activity:'Rước đèn lồng, ăn bánh trung thu, múa lân, thăm phố Hàng Mã'}
+};
+const conversationHistory = [];
+
+function appendMsg(role, text) {
+  const body = document.getElementById('chat-body');
+  const div = document.createElement('div');
+  div.className = role === 'user' ? 'msg-user' : 'msg-ai';
+  const now = new Date().toLocaleTimeString('vi-VN', {hour:'2-digit',minute:'2-digit'});
+  div.innerHTML = `<div class="bubble">${text}</div><div class="msg-time">${role === 'user' ? 'Bạn' : 'AI Guide'} • ${now}</div>`;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+  return div;
+}
+
+function showTyping() {
+  const body = document.getElementById('chat-body');
+  const div = document.createElement('div');
+  div.className = 'msg-ai';
+  div.id = 'typing-indicator';
+  div.innerHTML = `<div class="bubble" style="display:flex;gap:5px;align-items:center">
+    <span style="width:7px;height:7px;background:#1B3A8C;border-radius:50%;animation:bounce 1s infinite 0s"></span>
+    <span style="width:7px;height:7px;background:#1B3A8C;border-radius:50%;animation:bounce 1s infinite 0.2s"></span>
+    <span style="width:7px;height:7px;background:#1B3A8C;border-radius:50%;animation:bounce 1s infinite 0.4s"></span>
+  </div>`;
+  body.appendChild(div);
+  body.scrollTop = body.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if (t) t.remove();
+}
+
+async function sendChat(msg) {
+  if (!msg.trim()) return;
+  appendMsg('user', msg);
+  conversationHistory.push({ role: 'user', content: msg });
+  showTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `Bạn là AI Guide của HàNội AI — hướng dẫn viên du lịch văn hóa thông minh chuyên về lễ hội và văn hóa Hà Nội. 
+Trả lời ngắn gọn, thân thiện bằng tiếng Việt (hoặc tiếng Anh nếu được hỏi bằng tiếng Anh).
+Tập trung vào: lễ hội truyền thống Hà Nội, ẩm thực địa phương, di chuyển, địa điểm tham quan, văn hóa Việt Nam.
+Sử dụng emoji phù hợp. Không trả lời các chủ đề ngoài du lịch/văn hóa Hà Nội.`,
+        messages: conversationHistory
+      })
+    });
+    const data = await res.json();
+    removeTyping();
+    const reply = data.content?.[0]?.text || 'Xin lỗi, tôi chưa tìm được thông tin phù hợp. Bạn thử hỏi lại nhé! 🙏';
+    appendMsg('ai', reply);
+    conversationHistory.push({ role: 'assistant', content: reply });
+  } catch (e) {
+    removeTyping();
+    appendMsg('ai', 'Rất tiếc, kết nối bị gián đoạn. Vui lòng thử lại sau! 🔄');
+  }
+}
+
+function sendFromInput() {
+  const i = document.getElementById('chat-input');
+  if (!i.value.trim()) return;
+  const msg = i.value.trim();
+  i.value = '';
+  sendChat(msg);
+}
+function openFestival(id){
+  const f=festivalData[id];if(!f)return;
+  document.getElementById('modal-body').innerHTML=`
+    <div style="font-size:48px;margin-bottom:12px">${f.emoji}</div>
+    <div class="modal-tag">${f.tags[0]}</div>
+    <h3>${f.name}</h3><p>${f.desc}</p>
+    <div class="modal-info-row"><span>📅 Thời gian</span>${f.month}</div>
+    <div class="modal-info-row"><span>📍 Địa điểm</span>${f.location}</div>
+    <div class="modal-info-row"><span>🎯 Hoạt động</span>${f.activity}</div>
+    <div class="tags" style="margin-top:12px">${f.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <button class="pbtn pbtn-o" style="margin-top:16px;width:100%" onclick="closeAllModal()">✕ Đóng</button>`;
+  document.getElementById('modal-overlay').classList.add('show');
+}
+const modalContent={
+  booklet:`<h3>📖 Flip Booklet</h3><p>Booklet số tương tác với 21+ lễ hội Hà Nội, song ngữ Việt–Anh. Tích hợp mã QR kết nối AI chatbot trực tiếp.</p><div class="modal-info-row"><span>Giá</span>55.000đ / cuốn in hoặc xem miễn phí online</div><div class="modal-info-row"><span>Format</span>A5, 80 trang, full màu, có trang ghi chú</div><div class="modal-info-row"><span>Kênh mua</span>Shopee • Tiki • Fahasa • Trực tiếp tại trường</div><button class="pbtn pbtn-f" style="margin-top:16px;width:100%">🛒 Đặt mua ngay</button>`,
+  order:`<h3>🛒 Đặt Booklet In</h3><p>Booklet in cứng A5, 80 trang full màu. Giao hàng toàn quốc.</p><div class="modal-info-row"><span>Giá</span>55.000đ / cuốn</div><div class="modal-info-row"><span>Giao hàng</span>3-5 ngày làm việc</div><div class="modal-info-row"><span>Liên hệ</span>Facebook: HaNoiAIGuide</div><button class="pbtn pbtn-f" style="margin-top:16px;width:100%">📩 Nhắn tin đặt hàng</button>`,
+  trial:`<h3>✨ Dùng thử AI Premium</h3><p>Trải nghiệm AI Chat không giới hạn trong 7 ngày miễn phí. Không cần thẻ ngân hàng.</p><div class="modal-info-row"><span>Thời hạn</span>7 ngày miễn phí</div><div class="modal-info-row"><span>Sau đó</span>99.000đ / tháng</div><div class="modal-info-row"><span>Hủy</span>Bất kỳ lúc nào, không ràng buộc</div><button class="pbtn pbtn-f" style="margin-top:16px;width:100%">🚀 Bắt đầu dùng thử</button>`,
+  enterprise:`<h3>🏢 Gói Enterprise</h3><p>Dành cho công ty lữ hành, khách sạn 3-5 sao, sân bay và trung tâm du lịch.</p><div class="modal-info-row"><span>Từ</span>5.000.000đ / tháng</div><div class="modal-info-row"><span>Bao gồm</span>API tích hợp + White-label + Analytics Dashboard</div><div class="modal-info-row"><span>Đối tác</span>Vietravel, Hanoi Tourism, khách sạn Sofitel</div><button class="pbtn pbtn-f" style="margin-top:16px;width:100%">📞 Đặt lịch tư vấn</button>`,
+  contact:`<h3>📬 Liên hệ với chúng tôi</h3><p>Dự án Kỹ năng bổ trợ 3 — Trường Quốc tế, ĐHQGHN.</p><div class="modal-info-row"><span>Facebook</span>HaNoiAIGuide</div><div class="modal-info-row"><span>Email</span>hanoiaiguide@vnu.edu.vn</div><div class="modal-info-row"><span>Website</span>hanoi-ai-guide.vn</div>`,
+  'feature-ai':`<h3>🤖 AI Đa ngôn ngữ</h3><p>Hệ thống NLP xử lý tiếng Việt và tiếng Anh, được fine-tune với 1.000+ cặp Q&A về văn hóa lễ hội Hà Nội.</p><div class="modal-info-row"><span>Công nghệ</span>LLM API (Claude/GPT-4o) + RAG pipeline</div><div class="modal-info-row"><span>Ngôn ngữ</span>Tiếng Việt + Tiếng Anh</div><div class="modal-info-row"><span>Độ chính xác</span>4.6/5.0 (n=125 khảo sát)</div>`,
+  'feature-cal':`<h3>🗓️ Lịch thông minh</h3><p>Tích hợp API lịch âm-dương, tự động cập nhật hàng năm.</p><div class="modal-info-row"><span>Dữ liệu</span>21+ lễ hội, cập nhật mỗi quý</div><div class="modal-info-row"><span>Lịch</span>Âm-dương chính xác 100%</div><div class="modal-info-row"><span>Thông báo</span>Cảnh báo lễ hội sắp đến</div>`,
+  'feature-map':`<h3>📍 Bản đồ văn hóa</h3><p>Tích hợp Google Maps API, hiển thị điểm ăn uống, khách sạn xung quanh mỗi lễ hội.</p><div class="modal-info-row"><span>API</span>Google Places + Google Maps</div><div class="modal-info-row"><span>Tính năng</span>GPS, bán kính tìm kiếm, đánh giá</div><div class="modal-info-row"><span>Roadmap</span>Ra mắt Q3/2025</div>`,
+  'feature-per':`<h3>✍️ Cá nhân hóa hành trình</h3><p>Tạo nhật ký hành trình số, ghi chú kỷ niệm, checklist lễ hội đã tham dự.</p><div class="modal-info-row"><span>Tính năng</span>Ghi chú, checklist, nhật ký ảnh</div><div class="modal-info-row"><span>Certificate</span>Chứng nhận blockchain (2026)</div><div class="modal-info-row"><span>Chia sẻ</span>Đăng lên mạng xã hội</div>`
+};
+function openModal(id){
+  if(modalContent[id]){
+    document.getElementById('modal-body').innerHTML=modalContent[id]+'<button class="pbtn pbtn-o" style="margin-top:8px;width:100%" onclick="closeAllModal()">✕ Đóng</button>';
+    document.getElementById('modal-overlay').classList.add('show');
+  }
+}
+function closeModal(e){if(e.target===document.getElementById('modal-overlay'))closeAllModal()}
+function closeAllModal(){document.getElementById('modal-overlay').classList.remove('show')}
+function scrollTo(sel){document.querySelector(sel).scrollIntoView({behavior:'smooth',block:'start'})}
+</script>
